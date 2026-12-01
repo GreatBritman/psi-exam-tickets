@@ -16,6 +16,8 @@ from .tickets import load_tickets
 GROUP_HINT = "Выберите группу"
 STUDENT_HINT = "Выберите студента"
 NO_STUDENTS = "В группе нет студентов"
+ACTIVE_COLOR = ("#2f6fb2", "#1f6aa5")
+DISABLED_COLOR = ("gray75", "gray30")
 
 log = logging.getLogger(__name__)
 
@@ -140,7 +142,8 @@ class App(ctk.CTk):
 
     def _refresh_button(self):
         ready = self.student is not None and bool(self.service.tickets)
-        self.button.configure(state="normal" if ready else "disabled")
+        self.button.configure(state="normal" if ready else "disabled",
+                              fg_color=ACTIVE_COLOR if ready else DISABLED_COLOR)
 
     def _say(self, text, error=False):
         color = ("#b42318", "#ff8a80") if error else ("gray30", "gray70")
