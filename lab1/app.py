@@ -6,7 +6,7 @@ import sys
 
 from . import console
 from .console import ExitRequested
-from .journal import Journal, JournalError
+from .journal import Journal, JournalError, JournalLocked
 
 FIRST_TICKET = 1
 LAST_TICKET = 20
@@ -27,7 +27,10 @@ def save_with_retry(journal, record, read_line, output):
             return
         except (JournalError, OSError) as error:
             output(f"Запись не сохранена: {error}")
-            output(f"Закройте файл {journal.path.name} в Excel и нажмите Enter для повтора.")
+            if isinstance(error, JournalLocked):
+                output(f"Закройте файл {journal.path.name} в Excel и нажмите Enter для повтора.")
+            else:
+                output("Устраните причину и нажмите Enter для повтора.")
             try:
                 read_line("")
             except ExitRequested:
