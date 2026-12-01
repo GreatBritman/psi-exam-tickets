@@ -1,0 +1,4 @@
+openpyxl==3.1.5
+python-docx==1.2.0
+customtkinter==6.0.0
+pytest==9.2.0
