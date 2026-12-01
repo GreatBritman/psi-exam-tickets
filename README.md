@@ -5,6 +5,7 @@
 | Папка | Работа | Ветка |
 |---|---|---|
 | `lab1/` | ЛР1, консольное приложение | `main` |
+| `lab2/` | ЛР2, приложение с окнами | `lab2-ui-tickets` |
 
 ## Установка
 
@@ -23,6 +24,19 @@ python -m venv .venv
 
 Журнал `journal.xlsx` создаётся в текущей папке.
 Другой путь: `.venv\Scripts\python -m lab1 --journal C:\путь\journal.xlsx`.
+
+## ЛР2: приложение с окнами
+
+```powershell
+.venv\Scripts\python -m lab2
+```
+
+По умолчанию файлы `students.xlsx`, `tickets.docx`, `results.xlsx` и `app.log`
+лежат в `lab2/data`. Другая папка: `--folder C:\путь`. Демонстрационные входные
+файлы пересоздаёт `.venv\Scripts\python -m lab2.make_samples`.
+
+Техническое задание для агента: [lab2/docs/PROMPT_EN.md](lab2/docs/PROMPT_EN.md).
+Код написан с помощью Claude Code.
 
 ## Тесты
 
